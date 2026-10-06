@@ -1,0 +1,139 @@
+#@ File(label="Input directory", description="Select the directory with input images", style="directory") inputDir
+#@ File(label="Output directory", description="Select the output directory", style="directory") outputDir
+#@ File(label="Weka model", description="Select the Weka model to apply") modelPath
+
+import trainableSegmentation.WekaSegmentation;
+import ij.io.FileSaver;
+import ij.IJ;
+import ij.ImagePlus;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+
+// ----------------------
+// settings
+// ----------------------
+gcInterval = 50;   // set to 0 to disable periodic System.gc()
+
+// ----------------------
+// log file setup
+// ----------------------
+logFilePath = outputDir.getPath() + File.separator + "weka_batch_timing_log.txt";
+logWriter = new PrintWriter(new FileWriter(logFilePath, true));  // append mode
+
+// ----------------------
+// start
+// ----------------------
+startTime = System.currentTimeMillis();
+processedCount = 0;
+
+header = "=== New run started: " + new java.util.Date() + " ===";
+IJ.log(header);
+logWriter.println(header);
+logWriter.flush();
+
+// create segmentator
+segmentator = new WekaSegmentation();
+segmentator.loadClassifier(modelPath.getCanonicalPath());
+
+// get list of input images
+listOfFiles = inputDir.listFiles();
+
+for (i = 0; i < listOfFiles.length; i++)
+{
+    if (listOfFiles[i].isFile())
+    {
+        fileStart = System.currentTimeMillis();
+
+        // open
+        t0 = System.currentTimeMillis();
+        image = IJ.openImage(listOfFiles[i].getCanonicalPath());
+        t1 = System.currentTimeMillis();
+
+        if (image != null)
+        {
+            baseName = listOfFiles[i].getName().replaceFirst("[.][^.]+$", "");
+
+            // classify
+            t2 = System.currentTimeMillis();
+            probResult = segmentator.applyClassifier(image, 0, true);
+            t3 = System.currentTimeMillis();
+
+            // save
+            t4 = System.currentTimeMillis();
+            if (probResult != null)
+            {
+                outPath = outputDir.getPath() + File.separator + baseName + "_prob.tif";
+                ok = new FileSaver(probResult).saveAsTiff(outPath);
+                try { probResult.close(); } catch (e) {}
+                probResult = null;
+            }
+            else
+            {
+                outPath = outputDir.getPath() + File.separator + baseName + "_prob.tif";
+                ok = false;
+            }
+            t5 = System.currentTimeMillis();
+
+            // cleanup
+            t6 = System.currentTimeMillis();
+            try { image.close(); } catch (e) {}
+            image = null;
+            t7 = System.currentTimeMillis();
+
+            processedCount++;
+
+            elapsedTotal = System.currentTimeMillis() - startTime;
+            avgSecPerImage = (elapsedTotal / 1000.0) / processedCount;
+            imagesPerMin = processedCount / (elapsedTotal / 60000.0);
+
+            line =
+                baseName
+                + " | open=" + (t1 - t0) + " ms"
+                + " | classify=" + (t3 - t2) + " ms"
+                + " | save=" + (t5 - t4) + " ms"
+                + " | cleanup=" + (t7 - t6) + " ms"
+                + " | total=" + (System.currentTimeMillis() - fileStart) + " ms"
+                + " | processed=" + processedCount
+                + " | avg=" + IJ.d2s(avgSecPerImage, 2) + " s/img"
+                + " | rate=" + IJ.d2s(imagesPerMin, 2) + " img/min"
+                + " | save_ok=" + ok
+                + " | out=" + outPath;
+
+            IJ.log(line);
+            logWriter.println(line);
+            logWriter.flush();
+
+            if (gcInterval > 0 && processedCount % gcInterval == 0)
+            {
+                gcStart = System.currentTimeMillis();
+                gcLine1 = "Running System.gc() after " + processedCount + " images...";
+                IJ.log(gcLine1);
+                logWriter.println(gcLine1);
+                System.gc();
+                gcLine2 = "System.gc() returned after " + (System.currentTimeMillis() - gcStart) + " ms";
+                IJ.log(gcLine2);
+                logWriter.println(gcLine2);
+                logWriter.flush();
+            }
+        }
+        else
+        {
+            skipLine = "Skipping unreadable image: " + listOfFiles[i].getName();
+            IJ.log(skipLine);
+            logWriter.println(skipLine);
+            logWriter.flush();
+        }
+    }
+}
+
+estimatedTime = System.currentTimeMillis() - startTime;
+finalLine1 = "** Finished processing " + processedCount + " images in " + estimatedTime + " ms **";
+finalLine2 = "** Total time: " + IJ.d2s(estimatedTime / 60000.0, 2) + " min **";
+
+IJ.log(finalLine1);
+IJ.log(finalLine2);
+logWriter.println(finalLine1);
+logWriter.println(finalLine2);
+logWriter.flush();
+logWriter.close();
