@@ -1,0 +1,246 @@
+#scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Four Part Middle Stitching"
+#scene_root: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt"
+scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Two Part Top Stitching"
+working_dir: "C:/Working Directory for VSCode"
+
+verbose: true
+omit_tile_indices: []
+
+# Original full-resolution tile pixel size.
+# Because affine_stitching.pixel_size_um_is_original_tile_pixel is true,
+# the script will convert this to final downscaled mosaic pixel size using:
+#   final_canvas_pixel_size_um = pixel_size_um / downscale
+pixel_size_um: 0.261852789894584
+
+# -------------------------------------------------------------------------
+# AFFINE STITCHING SETTINGS
+#
+# This processes Top_Top, Middle_Top, and Bottom_Top together using the affine
+# transforms saved by the 3-part mosaic stitching script.
+#
+# Required CSV columns include:
+#   source_mosaic
+#   tile_filename
+#   tile_to_canvas_m00
+#   tile_to_canvas_m01
+#   tile_to_canvas_m02
+#   tile_to_canvas_m10
+#   tile_to_canvas_m11
+#   tile_to_canvas_m12
+#   out_width_px
+#   out_height_px
+#   downscale
+# -------------------------------------------------------------------------
+affine_stitching:
+  enabled: true
+#  affine_csv_path: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Four Part Middle Stitching/combined_4part_tile_positions.csv"
+#  affine_csv_path: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt/combined_3part_tile_positions.csv"
+  affine_csv_path: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Two Part Top Stitching/combined_2part_tile_positions.csv"
+  transform_prefix: "tile_to_ref"
+  process_all_source_mosaics: true
+
+  overlap_mode: "hard_seam"
+
+  source_order:
+#   - B_bottom_reference
+#   - A_lower_middle_transformed_to_B
+#   - C_upper_middle_transformed_to_B
+#   - D_top_transformed_to_B
+#   - B_bottom_reference
+#   - A_middle_transformed_to_B
+#   - C_top_transformed_to_B
+   - A_upper_transformed_to_B
+   - B_bottom_reference
+
+  scene_roots_by_source_mosaic:
+#    A_lower_middle_transformed_to_B: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Middle_Middle_1/Scene_1"
+#    B_bottom_reference: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Middle_Bottom/Scene_1"
+#    C_upper_middle_transformed_to_B: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Middle_Middle_2/Scene_1"
+#    D_top_transformed_to_B: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Middle_Top/Scene_1"
+#    C_top_transformed_to_B:  "E:/AA7075 RAM2 Polished/SquareDuct_AB/Top_Top/Scene_1"
+#    A_middle_transformed_to_B: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Top_Middle/Scene_1"
+#    B_bottom_reference: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Top_Bottom/Scene_1"
+    A_upper_transformed_to_B: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Top_Top/Scene_1"
+    B_bottom_reference: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Top_Bottom/Scene_1"
+
+  pixel_size_um_is_original_tile_pixel: false
+
+
+class_names:
+  - Al Matrix
+  - Pure Ti
+  - TiAl3
+  - B4C
+  - Dark GB Phases
+  - Porosity
+
+phases_of_interest:
+  - Al Matrix
+  - Pure Ti
+  - B4C
+  - TiAl3
+  - Dark GB Phases
+  - Porosity
+
+phase_colors:
+  Al Matrix: [0, 0, 0]
+  Pure Ti: [255, 140, 0]
+  B4C: [0, 180, 255]
+  TiAl3: [220, 50, 50]
+  Dark GB Phases: [0, 160, 80]
+  Porosity: [220, 105, 180]
+
+phase_display_names:
+  Pure Ti: "Pure Ti"
+  B4C: "Boron Carbide"
+  Dark GB Phases: "Unknown GB Phases"
+  Porosity: "Porosity"
+
+min_particle_area_px_by_phase:
+  Pure Ti: 80
+  B4C: 40
+  TiAl3: 20
+  Dark GB Phases: 10
+  Porosity: 100
+
+label_settings:
+#  ti:
+#    mode: "below_threshold"
+#    area_um2_threshold: 8
+#  b4c:
+#    mode: "below_threshold"
+#    area_um2_threshold: 5
+
+uncertainty:
+  enabled_in_segmented_images: true
+  margin_threshold: 0.10
+  display_name: "Uncertain"
+  color: [160, 160, 160]
+
+ti_tial3_ring_handling:
+  enabled: false
+  ti_phase: "Pure Ti"
+  tial3_phase: "TiAl3"
+
+  ti_min_probability: 0.9
+  tial3_min_probability: 0.65
+
+  probability_difference_uncertain: 0.15
+  candidate_sum_probability: 0.70
+
+  display_color: [180, 0, 255]
+
+analysis:
+  edge_weight_floor: 0.05
+  chunk_rows: 128
+
+  save_per_tile_outputs: false
+  save_stitched_outputs: false
+
+  label_dx: 50
+  label_dy: -50
+
+  exclude_border_touching_for_shape_metrics: true
+  exclude_border_touching_for_mnn: true
+  exclude_border_touching_for_cluster: true
+
+  density_heatmap_bin_size_um: 25.0
+  cluster_threshold_um: 10.0
+  mnn_draw_connection_lines: false
+
+  build_height_bin_size_um: 25.0
+  build_height_bins: 40
+  topo_levels: 12
+
+  plot_runtime_options:
+    auto_scale_all_y_limits: true
+
+  build_height_density_ylim_by_phase:
+    Pure Ti: [0, 0.00005]
+    TiAl3: [0, 0.0175]
+    B4C: [0, 0.0002]
+    Grain Boundaries: [0, 0.00002]
+    Porosity: [0, 0.00002]
+
+  build_height_size_ylim_by_phase:
+    Pure Ti: [0, 40]
+    TiAl3: [0, 5]
+    B4C: [0, 6]
+    Grain Boundaries: [0, 10]
+    Porosity: [0, 10]
+
+  build_height_aspect_ratio_ylim_by_phase:
+    Pure Ti: [1, 5]
+    TiAl3: [1, 4]
+    B4C: [1, 3]
+    Grain Boundaries: [1, 5]
+    Porosity: [1, 5]
+
+plot_toggles:
+  make_stitched_labels_tif: false
+  make_stitched_labels_png: false
+  make_stitched_confidence_tif: false
+  make_stitched_confidence_png: true
+
+  # Confidence ratings
+  make_pie_confidence: true
+  make_confidence_stacked_bar: true
+
+  # Area fractions
+  make_area_fraction_stacked_bar: true
+
+  # Particle area plots
+  make_area_boxplot_combined: false
+  make_area_hist_linear_per_phase: true
+  make_area_hist_logy_per_phase: false
+  make_area_hist_overlay_combined: false
+
+  make_centroid_scatter_per_phase: false
+
+  make_stitched_phase_mask_tif: false
+  make_stitched_phase_labeled_tif: false
+
+  # Keep false for affine combined processing unless/until per-tile exports
+  # are patched for affine/rotated tile geometry.
+  make_per_tile_outputs: false
+  make_masked_tile_exports: false
+
+  make_number_density_bar: false
+  make_density_heatmaps: true
+  make_density_topo_plots: false
+
+  make_build_height_hist_per_phase: false
+  make_build_height_density_per_phase: true
+  make_build_height_area_fraction_per_phase: false
+
+  make_circularity_boxplot_combined: false
+  make_circularity_hist_per_phase: false
+  make_circularity_hist_overlay: false
+
+  # Shape / aspect ratio
+  make_aspect_ratio_boxplot_combined: false
+  make_aspect_ratio_hist_per_phase: true
+  make_aspect_ratio_hist_overlay: false
+
+  # Equivalent diameter / size
+  make_eqdiam_boxplot_combined: false
+  make_eqdiam_hist_linear_per_phase: true
+  make_eqdiam_hist_logy_per_phase: false
+  make_eqdiam_hist_overlay: false
+
+  make_mnn_same_boxplot_combined: false
+  make_mnn_same_boxplot_per_phase: true
+  make_mnn_same_hist_per_phase: false
+  make_mnn_same_spatial_per_phase: false
+  make_mnn_same_hist_overlay: false
+
+  make_mnn_all_boxplot_combined: false
+  make_mnn_all_boxplot_per_phase: false
+  make_mnn_all_hist_per_phase: false
+  make_mnn_all_spatial_per_phase: false
+  make_mnn_all_hist_overlay: false
+
+  make_cluster_fraction_bar: true
+
+  make_area_spatial_colormap: true
+  make_eqdiam_spatial_colormap: false
