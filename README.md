@@ -27,7 +27,7 @@ Particle Segmentation:
 Plotting:
     segmentation_make_plots_stitched_mosaic.py
         Plotting script for a single affine-stitched mosaic created by one of the stitching scripts. Uses stitched_mosaic_plotting.yaml and reads the affine_stitching settings. Allows the generation of spatial plots, heatmaps, histograms, density plots, and summary plots. Plots are configurable using True/False boolean values. Best for a single combined stitched mosaic made from overlapping source mosaics.
-        
+
     segmentation_make_plots_single_or_all_sections.py
         Main/general plotting script for one or more sample sections. Uses Segmentation_plotting.yaml for input settings, including configurable plots like above. Yaml settings allow multiple non-overlapping sections to be plotted in a specified order. If only one section is provided, it can behave like a single mosaic plotting script.
 
