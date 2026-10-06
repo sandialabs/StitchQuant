@@ -1,0 +1,42 @@
+#@ File(label="Input directory", description="Select the directory with input images", style="directory") inputDir
+#@ File(label="Output directory", description="Select the output directory", style="directory") outputDir
+
+import ij.IJ;
+import ij.ImagePlus;
+import ij.io.FileSaver;
+import java.io.File;
+
+// starting time
+startTime = System.currentTimeMillis();
+
+// get list of input images
+listOfFiles = inputDir.listFiles();
+
+for (i = 0; i < listOfFiles.length; i++)
+{
+    if (listOfFiles[i].isFile())
+    {
+        imagePath = listOfFiles[i].getCanonicalPath();
+        image = IJ.openImage(imagePath);
+
+        if (image != null)
+        {
+            baseName = listOfFiles[i].getName().replaceFirst("[.][^.]+$", "");
+
+            // convert to 8-bit
+            IJ.run(image, "8-bit", "");
+
+            // save converted image
+            outputPath = outputDir.getPath() + File.separator + baseName + "_8bit.tif";
+            new FileSaver(image).saveAsTiff(outputPath);
+
+            // cleanup
+            try { image.close(); } catch (e) {}
+            image = null;
+            System.gc();
+        }
+    }
+}
+
+estimatedTime = System.currentTimeMillis() - startTime;
+IJ.log("** Finished converting folder in " + estimatedTime + " ms **");
