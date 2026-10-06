@@ -6,8 +6,6 @@ This is an overview of the StitchQuant codebase and how to use it. This work was
 
 If you have any questions, feel free to reach out to my personal email: austinjolivier@gmail.com.
 
-**Last Updated:** 10-5-2026 by Austin Olivier
-
 ---
 
 ## First Steps
@@ -98,6 +96,26 @@ Analyzes masks from cellpose_testing_2.py, returning a summary Excel file, histo
 ### `cellpose_summary_script.py`
 
 Creates summary graphs comparing the Cellpose method with manual grain size measurements. Requires a CSV from the user for manual grain size.
+
+### `Fiji_macro_for_gs_circle.ijm`
+
+Fiji macro to overlay a circle on a micrograph. User input is available to specify the circle diameter if you edit the macro. You just need to make sure that the image has a proper scale.
+
+---
+
+## Fiji Beanshell Scripts
+
+### `16bit_to8bit.bsh`
+
+Convert a folder of images from 16 bit to 8 bit. Images need to match the type that the Weka segmentation model was trained on for accurate results, so this script was made to automate the conversion process.
+
+### `Beanshell_code_to_apply_Weka_model_16bit.bsh`
+
+This is the code to apply a trained Weka segmentation model to a folder of images. Open the code file in Fiji. When you click run, a pop up will request the folder location for the input images, a folder location for the outputted probability maps, and a file location for the Fiji model to apply.
+
+### `take_out_al_matrix_stack.bsh`
+
+You can edit the script for the specified layer to of interest, and it will convert each image stack to a single image stack. eg a 2048 x 2048 x 6 probability map stack will be converted to a 2048 x 2048 x 1 image containing only the specified layer (Al Matrix).
 
 ---
 
