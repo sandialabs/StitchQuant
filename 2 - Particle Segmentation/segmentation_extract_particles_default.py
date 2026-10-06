@@ -16,9 +16,10 @@ import sys
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PYTHON_SCRIPTS_DIR = SCRIPT_DIR.parent
+MISC_SCRIPTS_DIR = PYTHON_SCRIPTS_DIR / "5 - Miscellaneous Scripts"
 
-if str(PYTHON_SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(PYTHON_SCRIPTS_DIR))
+if str(MISC_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(MISC_SCRIPTS_DIR))
 
 from segmentation_common import (
     AnalysisConfig,
