@@ -2,7 +2,7 @@
 
 ## Intro
 
-This is an overview of the StitchQuant codebase and how to use it. This work was done by Austin Olivier at SNL-NM during FY26. This work was funded primarily through Jessica Buckner's DREAM LDRD looking at AM of Aluminum RAM alloys and secondarily through the AEM project looking at COTS alloys.
+This is an overview of the StitchQuant codebase and how to use it. This work was done by Austin Olivier at SNL-NM during FY26. This work was funded through Jessica Buckner's DREAM LDRD looking at AM of Aluminum RAM alloys
 
 If you have any questions, feel free to reach out to my personal email: austinjolivier@gmail.com.
 
