@@ -23,7 +23,7 @@ If you have any questions, feel free to reach out to my personal email: austinjo
 
 ### `preprocessing_script.py`
 
-Main script that opens a `.czi` file, exports the non-blank tiles defined by contrast in the image, saves a nominal tile position CSV, aligns tiles using an FFT-based process, saves a mosaic if desired, creates masks, boundary CSVs, and overlay images for outer edge tiles, and writes an output file showing run times.
+Main script that opens a .czi file, exports the non-blank tiles defined by contrast in the image, saves a nominal tile position CSV, aligns tiles using an FFT-based process, saves a mosaic if desired, creates masks, boundary CSVs, and overlay images for outer edge tiles, and writes an output file showing run times.
 
 ### `column_downselect.py`
 
@@ -45,13 +45,13 @@ Various scripts for stitching together different types of mosaics. These use a S
 
 ### `segmentation_extract_particles_default.py`
 
-Default segmentation script for a single mosaic. The user must point it to the correct YAML file, `segmentation_analysis_yaml_default.yaml`, and give the folder name for the probability maps.
+Default segmentation script for a single mosaic. The user must input the folder name for the probability maps.
 
 The YAML gives the scene root and allows input of omitted tiles, masked tiles, pixel size, and other options for what phases to segment/analyze.
 
 ### `segmentation_extract_particles_multi_mosaic.py`
 
-Segmentation script for multiple mosaics. The correct YAML for this is `segmentation_analysis_yaml_multi_mosaics.yaml`, and the folder names must match for all probability maps.
+Segmentation script for multiple mosaics. The folder names must match for all probability maps.
 
 The path for the fully transformed CSV giving locations for all tiles from the mosaics should be included. This CSV can be generated using one of the stitching scripts. Sources from the CSV, as well as the scene roots for all included mosaics, must also be included. The rest of the options are the same as the default script.
 
@@ -61,15 +61,15 @@ The path for the fully transformed CSV giving locations for all tiles from the m
 
 ### `segmentation_make_plots_stitched_mosaic.py`
 
-Plotting script for a single affine-stitched mosaic created by one of the stitching scripts. Uses `stitched_mosaic_plotting.yaml` and reads the `affine_stitching` settings.
+Plotting script for a single affine-stitched mosaic created by one of the stitching scripts. Uses stitched_mosaic_plotting.yaml and reads the affine_stitching settings.
 
-Allows the generation of spatial plots, heatmaps, histograms, density plots, and summary plots. Plots are configurable using `True`/`False` boolean values.
+Allows the generation of spatial plots, heatmaps, histograms, density plots, and summary plots. Plots are configurable using True/False boolean values.
 
 Best for a single combined stitched mosaic made from overlapping source mosaics.
 
 ### `segmentation_make_plots_single_or_all_sections.py`
 
-Main/general plotting script for one or more sample sections. Uses `segmentation_plotting.yaml` for input settings, including configurable plots like above.
+Main/general plotting script for one or more sample sections. Uses segmentation_plotting.yaml for input settings, including configurable plots like above.
 
 YAML settings allow multiple non-overlapping sections to be plotted in a specified order. If only one section is provided, it can behave like a single mosaic plotting script.
 
@@ -79,9 +79,9 @@ YAML settings allow multiple non-overlapping sections to be plotted in a specifi
 
 ### `Comparisons_plotting.py`
 
-Compares summary data from various samples/mosaics. Uses the YAML file `Comparison_plotting.yaml` to input settings and file locations.
+Compares summary data from various samples/mosaics. Uses the YAML file Comparison_plotting.yaml to input settings and file locations.
 
-The YAML allows multiple mosaics to be grouped into a single label and also allows labels to be organized further by groups. `True`/`False` booleans in the YAML are used to decide what plots to generate.
+The YAML allows multiple mosaics to be grouped into a single label and also allows labels to be organized further by groups. True/False booleans in the YAML are used to decide what plots to generate.
 
 ---
 
@@ -93,7 +93,7 @@ Runs Cellpose on images and outputs masked images. Can handle multiple image fol
 
 ### `cellpose_analyze_masks.py`
 
-Analyzes masks from `cellpose_testing_2.py`, returning a summary Excel file, histograms, and boxplots.
+Analyzes masks from cellpose_testing_2.py, returning a summary Excel file, histograms, and boxplots.
 
 ### `cellpose_summary_script.py`
 
@@ -137,13 +137,11 @@ Can be used with affine stitching CSVs containing multiple overlapping mosaics. 
 
 ## Notes
 
-- I typically set a working directory in the YAMLs on the desktop computer to help with run speed. It allows you to open and save files from a hard drive while doing all the heavy lifting on the actual desktop.
+- I typically set a working directory in the YAMLs on the desktop computer to help with run speed. It allows you to open and save files from a hard drive while doing all the heavy lifting on the actual desktop. These files can get large. While the scripts will delete whatever currently exists in the folder when starting a run, it is good practice to periodically delete the created folders to avoid bloat.
 
-- If you want to run multiple instances at once, be sure to adjust the working directory for each run, or subsequent runs will raise an error.
+- If you want to run multiple instances at once, be sure to adjust the working directory for each run, or subsequent runs will raise an error. 
 
-- These files can get large. While the scripts will delete whatever currently exists in the folder when starting a run, it is good practice to periodically delete the created folders to avoid bloat.
-
-- I only started trying out Cellpose, but I included the scripts that I was using. Cellpose can take advantage of a GPU if you have one, but you need to install PyTorch in order to set GPU usage to `True`.
+- I only started trying out Cellpose, but I included the scripts that I was using. Cellpose can take advantage of a GPU if you have one, but you need to install PyTorch in order to for it to work with GPU usage set to True.
 
 - You can launch the Cellpose GUI using the following command to figure out ideal settings:
 
