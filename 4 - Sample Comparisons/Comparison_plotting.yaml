@@ -1,0 +1,225 @@
+# segmentation_comparison_yaml.yaml
+
+probability_maps_folder_name: "Prob Maps Comparisons"
+
+pixel_size_um: 0.261852789894584
+
+output_folder: "C:/Users/ajolivi/Documents/comparison plots new"
+
+use_cached_corrected_csvs: false
+write_corrected_csvs_if_missing: true
+exclude_border_touching_for_shape_metrics: true
+
+groups:
+  - label: "Wire Lot 04043-902"
+    scenes:
+      - scene_root: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_1"
+        stitching_csv: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_1/stitching/Lot_04043-902_wire_1_Brightfield_positions.csv"
+      - scene_root: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_2"
+        stitching_csv: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_2/stitching/Lot_04043-902_wire_1_Brightfield_positions.csv"
+      - scene_root: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_3"
+        stitching_csv: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_3/stitching/Lot_04043-902_wire_1_Brightfield_positions.csv"
+      - scene_root: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_4"
+        stitching_csv: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_4/stitching/Lot_04043-902_wire_1_Brightfield_positions.csv"
+      - scene_root: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_5"
+        stitching_csv: "F:/Al RAM Wire/Full working attempt/Lot 04043-902/wire_5/stitching/Lot_04043-902_wire_1_Brightfield_positions.csv"
+
+  - label: "As-Built Bottom"
+    scenes:
+      - scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Bottom/Scene_1"
+        stitching_csv: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Bottom/Scene_1/stitching/Zeiss_Upright_Scene_1_Brightfield_positions.csv"
+
+  - label: "As-Built Middle"
+    scenes:
+      - scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Bottom/Scene_1"
+        stitching_csv: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Bottom/Scene_1/stitching/Zeiss_Upright_Scene_1_Brightfield_positions.csv"
+      - scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Top/Scene_1"
+        stitching_csv: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Top/Scene_1/stitching/Zeiss_Upright_Scene_1_Brightfield_positions.csv"
+
+  - label: "As-Built Top"
+    scenes:
+      - scene_root: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt"
+        stitching_csv: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt/combined_3part_tile_positions.csv"
+        stitching_options:
+          prob_map_path_mode: "from_tile_path_sibling"
+          raw_tile_folder_name: "Column Downselect raw tiles"
+          x_col: "x_ref"
+          y_col: "y_ref"
+          coordinate_scale: 1.0
+
+  - label: "T73 Bottom"
+    scenes:
+      - scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Bottom/Scene_1"
+        stitching_csv: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Bottom/Scene_1/stitching/Zeiss_Upright_Scene_1_Brightfield_positions.csv"
+        probability_maps_folder_name: "Prob Maps Column Downselect"
+        particle_exports_folder_name: "Particle Exports Column Downselect"
+
+  - label: "T73 Middle"
+    scenes:
+      - scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Four Part Middle Stitching"
+        stitching_csv: "D:/AA7075 RAM2 Polished/SquareDuct_T73/Four Part Middle Stitching/combined_4part_tile_positions.csv"
+        probability_maps_folder_name: "Prob Maps Column Downselect"
+        particle_exports_folder_name: "Particle Exports Column Downselect"
+        stitching_options:
+          prob_map_path_mode: "from_tile_path_sibling"
+          raw_tile_folder_name: "Column Downselect tiles"
+          x_col: "x_ref"
+          y_col: "y_ref"
+          coordinate_scale: 1.0
+
+phase_display_names:
+  Pure Ti: "Ti Inoculants"
+  B4C: "Boron Carbide"
+  TiAl3: "Ti-containing 2nd Phase"
+  Dark GB Phases: "Unclassified GB 2nd Phases"
+  Porosity: "Porosity"
+  Al Matrix: "Al Matrix"
+  Uncertain: "Uncertain"
+  Artifacts: "Artifacts"
+
+phase_colors:
+  Pure Ti: [255, 140, 0]
+  B4C: [0, 180, 255]
+  TiAl3: [220, 50, 50]
+  Dark GB Phases: [0, 160, 80]
+  Porosity: [220, 105, 180]
+  Al Matrix: [160, 170, 180]
+  Uncertain: [90, 90, 90]
+  Artifacts: [220, 105, 180]
+
+group_families:
+  Wire Lot 04043-902: "Wire Feedstock"
+
+  As-Built Bottom: "As-Built"
+  As-Built Middle: "As-Built"
+  As-Built Top: "As-Built"
+
+  T73 Bottom: "T73"
+  T73 Middle: "T73"
+
+family_plot_styles:
+  Wire Feedstock:
+    color: [0, 120, 255]
+
+  As-Built:
+    color: [255, 140, 0]
+
+  T73:
+    color: [0, 160, 80]
+
+group_plot_styles:
+  Wire Lot 04043-902:
+    color: [0, 120, 255]   # blue
+    marker: null
+    linestyle: "-"
+
+  As-Built Bottom:
+    color: [255, 140, 0]   # orange
+    marker: "s"            # square
+    markerfacecolor: "none"
+    linestyle: "-"
+
+  As-Built Middle:
+    color: [255, 140, 0]   # orange
+    marker: "^"            # triangle
+    markerfacecolor: "none"
+    linestyle: "-"
+
+  As-Built Top:
+    color: [255, 140, 0]   # orange
+    marker: "o"            # circle
+    markerfacecolor: "none"
+    linestyle: "-"
+
+  T73 Bottom:
+    color: [0, 160, 80]    # green
+    marker: "s"            # square
+    markerfacecolor: "none"
+    linestyle: "-"
+
+  T73 Middle:
+    color: [0, 160, 80]    # green
+    marker: "^"            # triangle
+    markerfacecolor: "none"
+    linestyle: "-"
+
+  T73 Top:
+    color: [0, 160, 80]    # green
+    marker: "o"            # circle
+    markerfacecolor: "none"
+    linestyle: "-"
+
+# These control the per-phase boxplots.
+# The keys under classes must exactly match group labels above.
+phase_comparisons:
+  - plot_label: "Ti Inoculants"
+    classes:
+      Wire Lot 04043-902: "Pure Ti"
+      As-Built Bottom: "Pure Ti"
+      As-Built Middle: "Pure Ti"
+      As-Built Top: "Pure Ti"
+      T73 Bottom: "Pure Ti"
+      T73 Middle: "Pure Ti"
+
+  - plot_label: "Ti-containing 2nd Phase"
+    classes:
+      As-Built Bottom: "TiAl3"
+      As-Built Middle: "TiAl3"
+      As-Built Top: "TiAl3"
+      T73 Bottom: "TiAl3"
+      T73 Middle: "TiAl3"
+
+  - plot_label: "B4C Inoculants"
+    classes:
+      Wire Lot 04043-902: "B4C"
+      As-Built Bottom: "B4C"
+      As-Built Middle: "B4C"
+      As-Built Top: "B4C"
+      T73 Bottom: "B4C"
+      T73 Middle: "B4C"
+
+area_fraction:
+  include_other: true
+
+  # Use "auto" to include every phase found in corrected particle CSVs.
+  # Or replace with an explicit list.
+  phases: "auto"
+  # phases:
+  #   - Ti Inoculants
+  #   - Ti-containing 2nd Phase
+  #   - B4C Inoculants
+  #   - Dark GB Phases
+  #   - Porosity
+
+plots:
+  make_eqdiam_boxplots_per_phase: true
+  make_eqdiam_violinplots_per_phase: true
+  make_eqdiam_histline_per_phase: false
+
+  make_aspect_ratio_boxplots_per_phase: true
+  make_aspect_ratio_violinplots_per_phase: true
+  make_aspect_ratio_histline_per_phase: false
+
+  make_area_fraction_stacked_bar: false
+  make_confidence_stacked_bar: false
+  make_area_fraction_barcharts_per_phase: true
+
+histline_options:
+  bins: 40
+
+  xlims:
+    equivalent_diameter_um: [0, 25]
+    aspect_ratio: [1, 8]
+
+  xlims_by_phase:
+    Ti Inoculants:
+      aspect_ratio: [1, 2]
+      equivalent_diameter_um: [2.64, 50]
+
+    B4C Inoculants:
+      aspect_ratio: [1, 5]
+      equivalent_diameter_um: [1.87, 10]
+
+    Ti-containing 2nd Phase:
+      aspect_ratio: [1, 10]
+      equivalent_diameter_um: [1.32, 8]
