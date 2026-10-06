@@ -1,0 +1,334 @@
+scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Plotting All"
+working_dir: "C:/Working Directory for VSCode plotting"
+
+verbose: true
+
+# Top-level defaults only. Section-specific values below override these.
+omit_tile_indices: []
+masked_tile_indices: []
+
+pixel_size_um: 0.261852789894584
+flip_y_to_build_height: true
+
+class_names:
+  - Al Matrix
+  - Pure Ti
+  - TiAl3
+  - B4C
+  - Dark GB Phases
+  - Porosity
+
+phases_of_interest:
+#  - Al Matrix
+  - Pure Ti
+  - B4C
+#  - TiAl3
+#  - Dark GB Phases
+  - Porosity
+
+phase_colors:
+  Al Matrix: [0, 0, 0]
+  Pure Ti: [255, 140, 0]
+  B4C: [0, 180, 255]
+  TiAl3: [220, 50, 50]
+  Dark GB Phases: [0, 160, 80]
+  Porosity: [220, 105, 180]
+
+phase_display_names:
+  Pure Ti: "Pure Ti"
+  B4C: "Boron Carbide"
+  TiAl3: "TiAl3"
+  Dark GB Phases: "Unknown GB Phases"
+  Porosity: "Porosity"
+
+min_particle_area_px_by_phase:
+  Pure Ti: 80
+  B4C: 40
+  TiAl3: 20
+  Dark GB Phases: 10
+  Porosity: 100
+
+label_settings: {}
+
+uncertainty:
+  enabled_in_segmented_images: true
+  margin_threshold: 0.10
+  display_name: "Uncertain"
+  color: [160, 160, 160]
+
+ti_tial3_ring_handling:
+  enabled: false
+  ti_phase: "Pure Ti"
+  tial3_phase: "TiAl3"
+  ti_min_probability: 0.9
+  tial3_min_probability: 0.65
+  probability_difference_uncertain: 0.15
+  candidate_sum_probability: 0.70
+  display_color: [180, 0, 255]
+
+plot_annotations:
+  show_hard_seams: false
+  
+  # below is for t73
+  #seam_y_px:
+  #  - 78093.3046875
+  #  - 55688.8984375
+  #  - 32539.513671875
+  #seam_labels:
+  #  - "B/A seam"
+  #  - "A/C seam"
+  #  - "C/D seam"
+
+analysis:
+  edge_weight_floor: 0.05
+  chunk_rows: 128
+
+  save_per_tile_outputs: false
+  save_stitched_outputs: true
+
+  label_dx: 50
+  label_dy: -50
+
+  exclude_border_touching_for_shape_metrics: true
+  exclude_border_touching_for_mnn: true
+  exclude_border_touching_for_cluster: true
+
+  density_heatmap_bin_size_um: 250.0
+  cluster_threshold_um: 10.0
+  mnn_draw_connection_lines: false
+
+  build_height_bin_size_um: 1000
+  horizontal_bin_size_um: 25.0
+  build_height_bins: 40
+  topo_levels: 12
+
+  plot_runtime_options:
+    auto_scale_all_y_limits: false
+    auto_scale_all_axes: false
+    auto_scale_area_fraction_broken_bar_axes: false
+
+  build_height_density_ylim_by_phase:
+    Pure Ti: [0, 0.00005]
+    TiAl3: [0.00, 0.02]
+    B4C: [0, 0.0002]
+    Dark GB Phases: [0, 0.00002]
+    Porosity: [0, 0.0001]
+
+  build_height_size_ylim_by_phase:
+    Pure Ti: [0, 40]
+    TiAl3: [0, 5]
+    B4C: [0, 6]
+    Dark GB Phases: [0, 10]
+    Porosity: [0, 10]
+
+  build_height_aspect_ratio_ylim_by_phase:
+    Pure Ti: [1, 5]
+    TiAl3: [1, 4]
+    B4C: [1, 3]
+    Dark GB Phases: [1, 5]
+    Porosity: [1, 5]
+
+  shared_axis_limits:
+
+    area_fraction_broken_bar_top_axis: [88, 100, 2.5]  #[min, max, tick spacing]
+    area_fraction_broken_bar_bottom_axis: [0, 10, 5]  
+
+    density_heatmap_clim_by_phase:
+      Pure Ti: [0, 0.00001]
+      TiAl3: [0.00, 0.02]
+      B4C: [0, 0.00005]
+      Dark GB Phases: [0, 0.00002]
+      Porosity: [0, 0.0001]
+
+    area_hist_xlim_by_phase:
+      Pure Ti: [0, 1000]
+      TiAl3: [0, 50]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 200]
+
+    area_hist_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    eqdiam_hist_xlim_by_phase:
+      Pure Ti: [0, 50]
+      TiAl3: [0, 10]
+      B4C: [0, 15]
+      Dark GB Phases: [0, 20]
+      Porosity: [0, 20]
+
+    eqdiam_hist_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    aspect_ratio_hist_xlim_by_phase:
+      Pure Ti: [1, 10]
+      TiAl3: [1, 10]
+      B4C: [1, 10]
+      Dark GB Phases: [1, 10]
+      Porosity: [1, 10]
+
+    aspect_ratio_hist_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    mnn_same_hist_xlim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    mnn_same_hist_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    mnn_same_boxplot_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    mnn_all_hist_xlim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+    mnn_all_hist_ylim_by_phase:
+      Pure Ti: [0, 100]
+      TiAl3: [0, 100]
+      B4C: [0, 100]
+      Dark GB Phases: [0, 100]
+      Porosity: [0, 100]
+
+multi_section_plotting:
+  enabled: true
+  make_separate_section_plots: true
+  make_combined_plots: true
+
+  combined_output_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Combined_Plots_testing_2"
+  separate_output_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/seperate_plotting_testing_2"
+
+  sections:
+    - name: bottom
+      scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Bottom/Scene_1"
+      prob_folder_name: "Prob Maps Comparisons"
+      omit_tile_indices: []
+      masked_tile_indices: [116, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188]
+
+    - name: middle_bottom
+      scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Bottom/Scene_1"
+      prob_folder_name: "Prob Maps Comparisons"
+      omit_tile_indices: []
+      masked_tile_indices: [2368, 2369, 2370, 2371, 2372, 2373, 2374, 2375, 2376, 2377]
+
+    - name: middle_top
+      scene_root: "D:/AA7075 RAM2 Polished/SquareDuct_AB/Middle_Top/Scene_1"
+      prob_folder_name: "Prob Maps Comparisons"
+      omit_tile_indices: []
+      masked_tile_indices: [177, 178, 179, 180, 181, 182, 183, 184, 185, 251, 252, 253, 254]
+
+    - name: top_combined
+      scene_root: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt"
+      prob_folder_name: "Prob Maps Comparisons"
+      omit_tile_indices: []
+      masked_tile_indices: []
+
+      top_transform_csv: "E:/AA7075 RAM2 Polished/SquareDuct_AB/Three Part Stitching attempt/combined_3part_tile_positions.csv"
+
+      omit_top_tiles:
+        - source_mosaic: "C_top_transformed_to_B"
+          tile_index_ranges:
+            - [90, 97]
+            - [152, 155]
+
+        - source_mosaic: "A_middle_transformed_to_B"
+          tile_indices: []
+
+        - source_mosaic: "B_bottom_reference"
+          tile_index_ranges:
+            - [1514, 1523]
+
+plot_toggles:
+  make_stitched_labels_tif: false
+  make_stitched_labels_png: false
+  make_stitched_confidence_tif: false
+  make_stitched_confidence_png: false
+
+  make_pie_confidence: false
+  make_confidence_stacked_bar: false
+
+  make_area_fraction_stacked_bar: false
+
+  make_area_boxplot_combined: false
+  make_area_hist_linear_per_phase: false
+  make_area_hist_logy_per_phase: false
+  make_area_hist_overlay_combined: false
+
+  make_centroid_scatter_per_phase: true
+
+  make_stitched_phase_mask_tif: false
+  make_stitched_phase_labeled_tif: false
+
+  make_per_tile_outputs: false
+  make_masked_tile_exports: false
+
+  make_number_density_bar: false
+  make_density_heatmaps: false
+  make_density_topo_plots: true
+
+  make_build_height_hist_per_phase: false
+  make_build_height_density_per_phase: false
+  make_build_height_area_fraction_per_phase: false
+
+  make_horizontal_hist_per_phase: false
+  make_horizontal_density_per_phase: false
+  make_horizontal_size_per_phase: false
+  make_horizontal_aspect_ratio_per_phase: false
+  make_horizontal_area_fraction_per_phase: false
+
+  make_circularity_boxplot_combined: false
+  make_circularity_hist_per_phase: false
+  make_circularity_hist_overlay: false
+
+  make_aspect_ratio_boxplot_combined: false
+  make_aspect_ratio_hist_per_phase: false
+  make_aspect_ratio_hist_overlay: false
+
+  make_eqdiam_boxplot_combined: false
+  make_eqdiam_hist_linear_per_phase: false
+  make_eqdiam_hist_logy_per_phase: false
+  make_eqdiam_hist_overlay: false
+
+  make_mnn_same_boxplot_combined: false
+  make_mnn_same_boxplot_per_phase: false
+  make_mnn_same_hist_per_phase: false
+  make_mnn_same_spatial_per_phase: false
+  make_mnn_same_hist_overlay: false
+
+  make_mnn_all_boxplot_combined: false
+  make_mnn_all_boxplot_per_phase: false
+  make_mnn_all_hist_per_phase: false
+  make_mnn_all_spatial_per_phase: false
+  make_mnn_all_hist_overlay: false
+
+  make_cluster_fraction_bar: false
+
+  make_area_spatial_colormap: true
+  make_eqdiam_spatial_colormap: true
