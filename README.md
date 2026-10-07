@@ -165,3 +165,17 @@ Can be used with affine stitching CSVs containing multiple overlapping mosaics. 
 
   ```bash
   python -m cellpose
+
+---
+
+## To-do Wishlist:
+
+- make cellpose_testing_2.py more robust - allow user inputs for diameter, cellpose model, user input for tiff layer. The tiff layer is currently hardcoded at 1.
+
+- Add how to install pytorch into python notes file
+
+- Consolidate scripting steps into a more streamlined workflow
+
+- create GUI for easy use
+
+- Add rgb capabilities
