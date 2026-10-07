@@ -168,7 +168,7 @@ Can be used with affine stitching CSVs containing multiple overlapping mosaics. 
 
 ---
 
-## To-do Wishlist:
+## To-do Wishlist
 
 - make cellpose_testing_2.py more robust - allow user inputs for diameter, cellpose model, user input for tiff layer. The tiff layer is currently hardcoded at 1.
 
